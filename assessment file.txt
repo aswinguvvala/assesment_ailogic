@@ -1,0 +1,88 @@
+1)	B
+2)	B
+3)	B
+4)	B
+5)	B
+6)	B
+7)	B 
+8)	B
+9)	B
+10)	 B
+11)	B
+12)	B
+13)	B
+14)	B
+15)	B
+16)	B
+17)	B
+18)	B
+19)	B
+20)	B
+
+
+
+
+
+
+
+
+
+
+
+Question 1:
+
+
+def find_min(nums):
+    left=0
+    right=len(nums)-1
+    while left<right:
+        mid=(left+right)//2
+        if nums[mid]>nums[right]:
+            left=mid+1
+        else:
+            right=mid
+    return nums[left]
+
+
+
+
+
+
+
+
+Question 2:
+
+def longest_substring(s):
+    seen=set()
+    left=0
+    max_len=0
+    for right in range(len(s)):
+        while s[right] in seen:
+            seen.remove(s[left])
+            left+=1
+        seen.add(s[right])
+        max_len=max(max_len, right-left+1)
+    return max_len    
+        
+
+
+
+Question 3:
+
+def nextpermutation(nums):
+    i=len(nums)-2
+    while i>=0 and nums[i]>=nums[i+1]:
+        i-=1
+        if i>=0:
+            j=len(nums)-1
+            while nums[j]<=nums[i]:
+                j-=1
+                
+            nums[i], nums[j] = nums[j],nums[i]
+    left,right = i+1, len(nums)-1
+    while left<right:
+        nums[left], nums[right] = nums[right],nums[left] 
+                
+        left+=1
+        right-=1
+    return nums
